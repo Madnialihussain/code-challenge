@@ -11,6 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 
 @ApplicationScoped
 public class TaskRepository {
@@ -60,7 +61,7 @@ public class TaskRepository {
             while (rs.next()) {
                 Long currentId = rs.getLong("id");
 
-                if (currentId == id) {
+                if (Objects.equals(currentId, id)) {
                     foundTask = new Task();
                     foundTask.setId(currentId);
                     foundTask.setTitle(rs.getString("title"));
