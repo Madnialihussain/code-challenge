@@ -11,7 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Objects;
 
 @ApplicationScoped
 public class TaskRepository {
@@ -53,21 +52,16 @@ public class TaskRepository {
         Task foundTask = null;
 
         try (Connection conn = dataSource.getConnection();
-                PreparedStatement stmt = conn.prepareStatement(sql);) {
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setLong(1, id);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                Long currentId = rs.getLong("id");
-
-                if (Objects.equals(currentId, id)) {
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
                     foundTask = new Task();
-                    foundTask.setId(currentId);
+                    foundTask.setId(rs.getLong("id"));
                     foundTask.setTitle(rs.getString("title"));
                     foundTask.setDescription(rs.getString("description"));
                     foundTask.setCompleted(rs.getBoolean("completed"));
-                    break; // Found the task, exit the loop
                 }
             }
         } catch (SQLException e) {
