@@ -48,7 +48,7 @@ public class TaskRepository {
     // }
 
     public Optional<Task> findById(Long id) {
-        String sql = "SELECT id, title, description, completed FROM tasks = ?";
+        String sql = "SELECT id, title, description, completed FROM tasks WHERE id = ?";
         Task foundTask = null;
 
         try (Connection conn = dataSource.getConnection();

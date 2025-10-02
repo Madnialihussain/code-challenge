@@ -12,7 +12,7 @@ CREATE TABLE tasks (
 CREATE TABLE audit_log (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     action_type VARCHAR(50) NOT NULL,
-    action_details VARCHAR(100) NOT NULL, -- The bug is here: the column is too small
+    action_details TEXT NOT NULL,
     log_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
