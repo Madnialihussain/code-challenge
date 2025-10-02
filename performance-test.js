@@ -35,7 +35,7 @@ export default function () {
 
   const res2 = http.get(`${API_BASE_URL}/tasks/130`);
   check(res2, {
-    'GET /tasks/130 returns 404 Not Found (bug)': (r) => r.status === 404,
+    'GET /tasks/130 returns 200 OK (bug was fixed)': (r) => r.status === 200,
   });
   sleep(1);
 
