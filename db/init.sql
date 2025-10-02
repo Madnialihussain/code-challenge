@@ -16,6 +16,14 @@ CREATE TABLE audit_log (
     log_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS task_summaries (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    completed_count INT NOT NULL,
+    pending_count INT NOT NULL,
+    total_tasks INT NOT NULL,
+    generated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Insert enough data to trigger the bugs
 INSERT INTO tasks (id, title, description) VALUES
 (1, 'Fix login page', 'The login form is broken on Safari.'),
