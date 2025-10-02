@@ -14,7 +14,7 @@ services:
       MYSQL_PASSWORD: taskpassword
     volumes:
       # This runs the init script on first start to create the schema and data
-      - ./code-challenge/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - /Users/madni-macbook/Documents/code-challenge/db/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
       interval: 10s
@@ -30,10 +30,10 @@ services:
       - "4899:4848"  # Admin console port
     volumes:
       # Mounts the compiled .war file directly into Payara's autodeploy folder
-      - ./code-challenge/buggy-task-manager/target/buggy-task-manager.war:/opt/payara/deployments/app.war
+      - /Users/madni-macbook/Documents/code-challenge/buggy-task-manager/target/buggy-task-manager.war:/opt/payara/deployments/task-manager.war
       # Mounts the setup script to be executed      
-      - ./code-challenge/lib/mysql-connector-j-9.0.0.jar:/opt/payara/new-libs/mysql-connector-j-9.0.0.jar
-      - ./code-challenge/asadmin/post-boot-commands.asadmin:/opt/payara/config/post-boot-commands.asadmin      
+      - /Users/madni-macbook/Documents/code-challenge/lib/mysql-connector-j-9.0.0.jar:/opt/payara/new-libs/mysql-connector-j-9.0.0.jar
+      - /Users/madni-macbook/Documents/code-challenge/asadmin/post-boot-commands.asadmin:/opt/payara/config/post-boot-commands.asadmin      
     depends_on:
       db:
         condition: service_healthy # Waits for MySQL to be ready    
